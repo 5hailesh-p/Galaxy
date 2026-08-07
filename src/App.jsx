@@ -36,12 +36,13 @@ export default function App() {
       );
 
       camera.position.set(4, 2, 5);
+      // camera.position.set(0, 1, 6);
 
       // SCENE
 
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x201919);
-
+      // scene.background = new THREE.Color(0x201919);
+      scene.background = null;
       // MATERIAL
 
       const material = new THREE.SpriteNodeMaterial({
@@ -113,11 +114,17 @@ export default function App() {
 
       // RENDERER
 
+      // renderer = new THREE.WebGPURenderer({
+      //   antialias: true,
+      // });
       renderer = new THREE.WebGPURenderer({
         antialias: true,
+        alpha: true,
       });
 
       await renderer.init();
+
+      renderer.setClearColor(0x000000, 0);
 
       renderer.setPixelRatio(window.devicePixelRatio);
 
