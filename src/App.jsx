@@ -59,14 +59,19 @@ export default function App() {
       const radius = radiusRatio.pow(1.5).mul(5).toVar();
 
       const branches = 3;
+      const speed = 0.20;
 
       const branchAngle = range(0, branches)
         .floor()
         .mul(TWO_PI.div(branches));
 
+
       const angle = branchAngle.add(
-        time.mul(radiusRatio.oneMinus())
+        time.mul(speed).mul(radiusRatio.oneMinus())
       );
+      // const angle = branchAngle.add(
+      //   time.mul(radiusRatio.oneMinus())
+      // );
 
       const position = vec3(
         cos(angle),
